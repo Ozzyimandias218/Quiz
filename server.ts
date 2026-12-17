@@ -3,7 +3,7 @@ import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { queryGameReviews, ReviewQueryError, type ReviewQueryInput } from './server/reviewQuery.ts';
+import { queryGameReviews, ReviewQueryError, type ReviewQueryInput } from './api/_lib/reviewQuery.ts';
 
 dotenv.config();
 

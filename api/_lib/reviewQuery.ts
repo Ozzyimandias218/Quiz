@@ -41,7 +41,7 @@ function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new ReviewQueryError(
-      'Review lookup is unavailable because GEMINI_API_KEY is not configured in Settings > Secrets.',
+      'Review lookup is unavailable because GEMINI_API_KEY is not configured in environment variables.',
       403
     );
   }
@@ -169,7 +169,7 @@ export async function queryGameReviews(input: ReviewQueryInput): Promise<ReviewQ
 
       if (status === 403 || status === 401) {
         throw new ReviewQueryError(
-          'Review lookup rejected the API key. Check your key in Settings > Secrets.',
+          'Review lookup rejected the API key. Check GEMINI_API_KEY in environment settings.',
           403
         );
       }

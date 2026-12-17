@@ -188,8 +188,20 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
-      if (!response.ok) {
+      const rawText = await response.text();
+      let data: { error?: string; answer?: string; sources?: ReviewSource[]; queriedAt?: string } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as typeof data;
+        } catch {
+          if (!response.ok) {
+            throw new Error(`Server returned status ${response.status}. Check deployment logs and environment variables.`);
+          }
+          throw new Error('Received an unexpected response format from the server.');
+        }
+      }
+
+      if (!response.ok || !data.answer) {
         throw new Error(data?.error || 'Could not complete the review lookup.');
       }
 

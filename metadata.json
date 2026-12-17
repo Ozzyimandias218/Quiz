@@ -1,0 +1,6 @@
+{
+  "name": "Fieldnotes",
+  "description": "An independent game review index and question desk grounded in critic essays and player consensus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
